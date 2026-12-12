@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Did It Move? — Solana Token Due-Diligence Agent</title><link rel="stylesheet" href="/styles.css"></head>
+<body><main>
+<header><p class="eyebrow">SOLANA · COINGECKO DATA · NO TRADING</p><h1>Why did it move?</h1>
+<p class="sub">Paste a Solana token mint. The agent checks CoinGecko onchain market data and Solana RPC, then explains the move with evidence — and flags what could hurt you — thin liquidity, churn, active mint/freeze authority.</p></header>
+<section class="card">
+<label for="mint">Solana token mint address</label>
+<div class="row"><input id="mint" placeholder="e.g. JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" spellcheck="false">
+<button id="go">Analyze</button><button id="sample" class="ghost">Sample</button><button id="riskSample" class="ghost">Risk example</button></div>
+<div class="presets">Try: <button data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+<button data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+<button data-mint="So11111111111111111111111111111111111111112">wSOL</button>
+<button data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button></div>
+<p id="status" role="status"></p></section>
+<section class="card"><h2>Trending Solana pools</h2><p class="muted" id="trendSource">Loading…</p><div id="trending" class="grid"></div></section>
+<section id="report" hidden></section>
+<footer>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">CoinGecko</a> (Onchain / GeckoTerminal) and Solana public RPC. Research only — not financial advice, no trading, no wallet, no fund movement. Verify timestamps before acting.</footer>
+</main><script src="/app.js"></script></body></html>

@@ -1,0 +1,6 @@
+name = "why-did-it-move"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+# Set the CoinGecko key as a secret when it arrives (never commit it):
+#   wrangler secret put COINGECKO_API_KEY
+#   wrangler secret put COINGECKO_API_TYPE   # value: pro

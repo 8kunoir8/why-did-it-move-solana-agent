@@ -1,0 +1,1 @@
+{"name":"why-did-it-move-solana-agent","version":"0.1.0","private":true,"type":"module","description":"Solana token due-diligence agent using CoinGecko onchain data and Solana RPC. Research only, no trading.","scripts":{"start":"node server.js","test":"node --test"},"engines":{"node":">=20"}}
