@@ -28,3 +28,8 @@ test('risk sample flags high risks and low score', () => {
   assert.ok(r.diligenceScore < 30);
   assert.ok(r.ohlcvCloses.length >= 2);
 });
+test('live report with unavailable Solana RPC is flagged, not scored clean', () => {
+  const r = buildReport({ sample: false, chainKnown: false, liquidityUsd: 500000, volume24h: 10000, priceChange24h: 1, poolCount: 5 });
+  assert.ok(r.riskFlags.some((f) => /Solana RPC checks unavailable/.test(f.text)));
+  assert.ok(r.diligenceScore < 100);
+});

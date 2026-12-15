@@ -27,7 +27,7 @@ async function analyze(mint,sample=false){
     <section class="card"><h2>What likely drove it</h2>${d.drivers.map(x=>`<div class="flag low"><b>${esc(x.title)}</b><br>${esc(x.evidence)}</div>`).join('')}</section>
     <section class="card"><h2>Risk flags</h2>${d.riskFlags.map(x=>`<div class="flag ${esc(x.level)}"><b>${esc(x.level.toUpperCase())}</b> — ${esc(x.text)}</div>`).join('')}
     <h3>Solana onchain checks</h3><p>Supply: <b>${esc(d.supply)}</b> · Decimals: <b>${esc(d.decimals)}</b> · Slot: <b>${esc(d.slot)}</b><br>
-    Mint authority: <code>${esc(d.mintAuthority||'none (renounced / not set)')}</code><br>Freeze authority: <code>${esc(d.freezeAuthority||'none (renounced / not set)')}</code><br>
+    Mint authority: <code>${esc(d.mintAuthority||(d.chainKnown===false?'unknown — Solana RPC did not respond, retry':'none (renounced / not set)'))}</code><br>Freeze authority: <code>${esc(d.freezeAuthority||(d.chainKnown===false?'unknown — Solana RPC did not respond, retry':'none (renounced / not set)'))}</code><br>
     Top pool: <b>${esc(d.poolName)}</b> <code>${esc(d.poolAddress)}</code> · Indexed pools returned: <b>${esc(d.poolCount)}</b> · 24h txns: <b>${esc(d.txns24h?.toLocaleString?.()??d.txns24h)}</b></p>
     <p class="muted">Attribution: market data by CoinGecko. Timestamps above are fetch time; pool changes are as reported by the API at fetch time.</p></section>`;
     el.scrollIntoView({behavior:'smooth'});
