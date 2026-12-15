@@ -55,8 +55,9 @@ Live Solana mainnet data via JSON-RPC (`SOLANA_RPC_URL`, public mainnet-beta by 
 
 - `getTokenSupply` — circulating/total supply and decimals for the mint.
 - `getAccountInfo` (`jsonParsed`) — mint authority, freeze authority, owner program, current slot.
+- `getTokenLargestAccounts` — holder concentration: top-1/top-5/top-10 share of supply, shown as **aggregates only** (individual wallet addresses are discarded server-side and never shown). The official public endpoint disables this method and several free providers block it, so when every RPC lane fails the report falls back to clearly-labelled RugCheck public-report top-holder percentages (percentages only), and shows an honest “unknown” state instead of a fabricated figure when neither source responds.
 
-These drive the authority risk flags (active mint/freeze authority = high flag). No signing, no transactions, no real funds required.
+These drive the authority and concentration risk flags (active mint/freeze authority = high flag; very high top-10 concentration = high flag). No signing, no transactions, no real funds required.
 
 ## How the agent reasons
 
@@ -64,7 +65,7 @@ Deterministic, evidence-labelled rules over the fetched data (no invented causes
 
 - Move summary from 1h/6h/24h pool price changes, including intra-day reversals.
 - Volume-vs-liquidity ratio and 24h transaction count as participation evidence.
-- Risk flags: thin liquidity, volume churn, large moves, active mint/freeze authority, single-pool dependence, FDV vs market-cap gap.
+- Risk flags: thin liquidity, volume churn, large moves, active mint/freeze authority, single-pool dependence, FDV vs market-cap gap, holder concentration (top-1/5/10 supply share, aggregates only).
 - A 0–100 diligence score derived only from those flags, plus an explicit “what this cannot prove” note.
 
 ## Deploy (live demo)
